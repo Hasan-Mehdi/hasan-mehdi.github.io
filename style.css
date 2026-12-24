@@ -1,0 +1,70 @@
+/* Caption yellow, ink, and one red that only ever strikes out a mistake. */
+@font-face { font-family: Archivo; src: url(fonts/Archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root { --bg: #ffd21a; --ink: #14120b; --red: #d81e05; --pad: clamp(18px, 4vw, 64px); --say: clamp(44px, 7.7vw, 150px); }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body { color: var(--ink); font-family: Archivo, "Arial Narrow", Arial, sans-serif; font-size: 17px; line-height: 1.4; overflow-x: clip; }
+a { color: inherit; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; padding: 22px var(--pad); font-size: clamp(16px, 1.25vw, 20px); }
+header b { font-weight: 800; }
+header span { margin-left: .5em; }
+nav { display: flex; gap: 22px; }
+nav a, .how a { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+.say { font-size: var(--say); font-weight: 400; font-stretch: 80%; line-height: .98; letter-spacing: -.028em; text-wrap: balance; }
+.say b, .meet b { font-weight: 850; font-stretch: 92%; }
+del { font-weight: 250; text-decoration: line-through var(--red) .085em; }
+.beat { padding: clamp(34px, 6.5vh, 90px) var(--pad); }
+.proof { max-width: 30em; margin-top: 28px; font-size: clamp(18px, 1.7vw, 26px); }
+
+/* the introduction */
+.meet { min-height: calc(100svh - 76px); display: flex; flex-direction: column; justify-content: center; padding: 0 var(--pad) 6vh; }
+.meet h1 { font-size: clamp(50px, min(10.6vw, 17.5svh), 220px); font-weight: 450; font-stretch: 84%; line-height: .98; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.named h1 { font-size: clamp(46px, min(8.6vw, 15svh), 190px); }
+.meet .line { display: block; text-wrap: balance; }
+.note { max-width: 34em; margin-top: clamp(22px, 4vh, 44px); font-size: clamp(18px, 1.7vw, 26px); }
+.meet del, .meet del + b { transition: text-decoration-color .18s, opacity .18s; }
+.raw del:not(.caught) { text-decoration-color: transparent; }
+.raw del:not(.caught) + b, .raw .note { opacity: 0; }
+.note { transition: opacity .4s; }
+
+/* the things from home */
+.beat > a { display: block; text-decoration: none; }
+.beat > a > span { display: inline-block; margin-top: 12px; text-decoration: underline 2px; text-underline-offset: 4px; }
+.beat video, .beat img { display: block; width: 100%; height: auto; background: var(--ink); }
+.prayer, .music { display: grid; grid-template-columns: 1fr minmax(0, auto); gap: clamp(28px, 6vw, 110px); align-items: center; }
+.phone { width: clamp(220px, 22vw, 380px); }
+.phone video { aspect-ratio: 334 / 728; border-radius: 34px; border: 9px solid var(--ink); }
+.music .player { order: -1; width: clamp(300px, 44vw, 860px); }
+.music .player img { border: 9px solid var(--ink); border-radius: 14px; }
+.music { grid-template-columns: minmax(0, auto) 1fr; }
+.bird { padding-left: 0; padding-right: 0; }
+.bird .say { padding: 0 var(--pad); }
+.beat.bird > a { padding: 0; margin-top: clamp(28px, 5vh, 64px); }
+.bird video { aspect-ratio: 16 / 9; max-height: 100svh; object-fit: cover; }
+.bird a { position: relative; }
+.bird a strong { position: absolute; left: var(--pad); bottom: 44px; padding: .02em .16em .06em; background: var(--bg); font-size: var(--say); font-weight: 850; font-stretch: 78%; line-height: 1; letter-spacing: -.03em; }
+.bird a span { margin-left: var(--pad); }
+
+.end .say { margin-bottom: .5em; overflow-wrap: anywhere; }
+.end { padding: clamp(20px, 5vh, 70px) var(--pad) 130px; }
+.mail { display: block; font-size: clamp(38px, 7.6vw, 150px); font-weight: 850; font-stretch: 78%; line-height: 1; letter-spacing: -.035em; text-decoration-thickness: .07em; text-underline-offset: .12em; }
+.mail + .mail { margin-top: .22em; }
+
+@media (max-width: 760px) {
+  header { padding-top: 16px; font-size: 16px; }
+  header span { display: block; margin-left: 0; }
+  nav { gap: 18px; }
+  .meet { min-height: 0; padding-top: 9vh; padding-bottom: 7vh; }
+  .meet h1, .named h1 { font-size: 14.6vw; }
+  .prayer, .music { grid-template-columns: 1fr; }
+  .phone { width: min(68vw, 300px); margin: 0 auto; }
+  .music .player { order: 0; width: 100%; }
+  .bird video { aspect-ratio: 1; object-position: 52% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
